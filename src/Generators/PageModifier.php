@@ -5,6 +5,7 @@ namespace MominAlZaraa\FilamentLocalization\Generators;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use MominAlZaraa\FilamentLocalization\Services\StatisticsService;
+use MominAlZaraa\FilamentLocalization\Support\ModifiablePath;
 
 class PageModifier
 {
@@ -20,6 +21,10 @@ class PageModifier
         $filePath = $analysis['file_path'];
 
         if (! File::exists($filePath)) {
+            return;
+        }
+
+        if (! ModifiablePath::isModifiablePath($filePath)) {
             return;
         }
 

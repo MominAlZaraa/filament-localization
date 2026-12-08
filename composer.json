@@ -35,7 +35,7 @@
     },
     "require": {
         "php": "^8.3",
-        "deeplcom/deepl-php": "^1.12",
+        "deepl/deepl-php": "^2.1",
         "filament/filament": "^5.0",
         "laravel/framework": "^12.0|^13.0",
         "spatie/laravel-package-tools": "^1.16"

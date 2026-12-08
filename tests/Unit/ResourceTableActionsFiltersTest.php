@@ -186,7 +186,9 @@ test('resource modifier updates separate table schema files for actions and filt
     $method = new ReflectionMethod(ResourceModifier::class, 'modifySchemaFiles');
     $method->setAccessible(true);
 
-    $schemaPath = sys_get_temp_dir().'/filament-localization-table-schema-'.uniqid().'.php';
+    $schemaDir = base_path('app/Filament/Resources/ProductResource/Tables');
+    File::ensureDirectoryExists($schemaDir);
+    $schemaPath = $schemaDir.'/ProductTableTestSchema.php';
     File::put($schemaPath, <<<'PHP'
 <?php
 

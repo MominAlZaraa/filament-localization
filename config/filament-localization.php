@@ -101,6 +101,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Allowed Path Prefixes
+    |--------------------------------------------------------------------------
+    |
+    | Only PHP source files under these directories (relative to the Laravel
+    | application root) may be modified by filament:localize. Paths under
+    | vendor/ are always rejected. Add prefixes such as "modules" if you keep
+    | Filament classes outside app/.
+    |
+    */
+
+    'allowed_path_prefixes' => [
+        'app',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Other Panel IDs (for translation key rewriting)
     |--------------------------------------------------------------------------
     |
@@ -120,7 +136,9 @@ return [
     | Excluded Resources
     |--------------------------------------------------------------------------
     |
-    | Resources to exclude from localization scanning.
+    | Resources (and other scanned classes) to exclude from localization.
+    | Match the full class name (FQCN) or the short class basename, e.g.
+    | App\Filament\Resources\UserResource or UserResource.
     |
     */
 

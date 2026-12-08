@@ -12,6 +12,7 @@ use MominAlZaraa\FilamentLocalization\Generators\RelationManagerModifier;
 use MominAlZaraa\FilamentLocalization\Generators\ResourceModifier;
 use MominAlZaraa\FilamentLocalization\Generators\TranslationFileGenerator;
 use MominAlZaraa\FilamentLocalization\Generators\WidgetModifier;
+use MominAlZaraa\FilamentLocalization\Support\ModifiablePath;
 
 class LocalizationService
 {
@@ -221,7 +222,11 @@ class LocalizationService
                 $reflection = new \ReflectionClass($widgetClass);
                 $filePath = $reflection->getFileName();
 
-                if ($filePath && File::exists($filePath)) {
+                if (
+                    $filePath
+                    && File::exists($filePath)
+                    && ModifiablePath::isModifiablePath($filePath)
+                ) {
                     $content = File::get($filePath);
                     $modifiedContent = $this->widgetModifier->modify($content, $analysis, $panel, $force);
                     File::put($filePath, $modifiedContent);

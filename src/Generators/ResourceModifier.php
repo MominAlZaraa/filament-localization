@@ -5,6 +5,7 @@ namespace MominAlZaraa\FilamentLocalization\Generators;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use MominAlZaraa\FilamentLocalization\Services\StatisticsService;
+use MominAlZaraa\FilamentLocalization\Support\ModifiablePath;
 
 class ResourceModifier
 {
@@ -20,6 +21,10 @@ class ResourceModifier
         $filePath = $analysis['file_path'];
 
         if (! File::exists($filePath)) {
+            return;
+        }
+
+        if (! ModifiablePath::isModifiablePath($filePath)) {
             return;
         }
 
@@ -654,6 +659,10 @@ class ResourceModifier
 
         foreach ($schemaFiles as $schemaFilePath) {
             if (! File::exists($schemaFilePath)) {
+                continue;
+            }
+
+            if (! ModifiablePath::isModifiablePath($schemaFilePath)) {
                 continue;
             }
 

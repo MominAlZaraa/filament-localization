@@ -5,6 +5,7 @@ namespace MominAlZaraa\FilamentLocalization\Generators;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use MominAlZaraa\FilamentLocalization\Services\StatisticsService;
+use MominAlZaraa\FilamentLocalization\Support\ModifiablePath;
 
 class TranslationFileGenerator
 {
@@ -203,6 +204,10 @@ class TranslationFileGenerator
 
         $filePath = $analysis['file_path'];
         if (! File::exists($filePath)) {
+            return;
+        }
+
+        if (! ModifiablePath::isModifiablePath($filePath)) {
             return;
         }
 

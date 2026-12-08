@@ -2,6 +2,17 @@
 
 All notable changes to `filament-localization` will be documented in this file.
 
+## v2.1.3 - 2026-12-08
+
+### Fixed
+
+- **Vendor write guard** — `filament:localize` no longer modifies PHP files under `vendor/` or outside configurable `allowed_path_prefixes` (default: `app/`). Guards apply in the command loop and before any source `File::put` in resource, page, relation manager, and widget modifiers.
+- **excluded_resources** — Configuration is now enforced for resources, pages, widgets, and relation managers (FQCN or short class name).
+
+### Changed
+
+- **DeepL client** — Replaced abandoned `deeplcom/deepl-php` with `deepl/deepl-php` ^2.1 (same `DeepL\` API surface used by this package).
+
 ## v2.1.2 - 2026-07-03
 
 ### Fixed

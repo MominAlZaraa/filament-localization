@@ -10,6 +10,7 @@ use MominAlZaraa\FilamentLocalization\Services\GitService;
 use MominAlZaraa\FilamentLocalization\Services\LocalizationService;
 use MominAlZaraa\FilamentLocalization\Services\PintService;
 use MominAlZaraa\FilamentLocalization\Services\StatisticsService;
+use MominAlZaraa\FilamentLocalization\Support\ModifiablePath;
 
 class LocalizeFilamentCommand extends Command
 {
@@ -257,6 +258,17 @@ class LocalizeFilamentCommand extends Command
             $resourceName = class_basename($resource);
             $progressBar->setMessage("Processing resource {$resourceName}...");
 
+            if (ModifiablePath::shouldSkipClass($resource)) {
+                $resourcePages = $this->getResourcePages($resource);
+                $progressBar->advance(1 + count($resourcePages));
+
+                if (config('filament-localization.verbose', true)) {
+                    $this->warn("  ⏭️  Skipping resource {$resourceName} (not modifiable or excluded).");
+                }
+
+                continue;
+            }
+
             $this->localizationService->processResource(
                 $resource,
                 $panel,
@@ -271,6 +283,16 @@ class LocalizeFilamentCommand extends Command
             foreach ($resourcePages as $page) {
                 $pageName = class_basename($page);
                 $progressBar->setMessage("Processing resource page {$pageName}...");
+
+                if (ModifiablePath::shouldSkipClass($page)) {
+                    $progressBar->advance();
+
+                    if (config('filament-localization.verbose', true)) {
+                        $this->warn("  ⏭️  Skipping resource page {$pageName} (not modifiable or excluded).");
+                    }
+
+                    continue;
+                }
 
                 $this->localizationService->processPage(
                     $page,
@@ -291,6 +313,16 @@ class LocalizeFilamentCommand extends Command
             $pageName = class_basename($page);
             $progressBar->setMessage("Processing page {$pageName}...");
 
+            if (ModifiablePath::shouldSkipClass($page)) {
+                $progressBar->advance();
+
+                if (config('filament-localization.verbose', true)) {
+                    $this->warn("  ⏭️  Skipping page {$pageName} (not modifiable or excluded).");
+                }
+
+                continue;
+            }
+
             $this->localizationService->processPage(
                 $page,
                 $panel,
@@ -307,6 +339,16 @@ class LocalizeFilamentCommand extends Command
             $widgetName = class_basename($widget);
             $progressBar->setMessage("Processing widget {$widgetName}...");
 
+            if (ModifiablePath::shouldSkipClass($widget)) {
+                $progressBar->advance();
+
+                if (config('filament-localization.verbose', true)) {
+                    $this->warn("  ⏭️  Skipping widget {$widgetName} (not modifiable or excluded).");
+                }
+
+                continue;
+            }
+
             $this->localizationService->processWidget(
                 $widget,
                 $panel,
@@ -321,6 +363,16 @@ class LocalizeFilamentCommand extends Command
         foreach ($relationManagers as $relationManager) {
             $relationManagerName = class_basename($relationManager);
             $progressBar->setMessage("Processing relation manager {$relationManagerName}...");
+
+            if (ModifiablePath::shouldSkipClass($relationManager)) {
+                $progressBar->advance();
+
+                if (config('filament-localization.verbose', true)) {
+                    $this->warn("  ⏭️  Skipping relation manager {$relationManagerName} (not modifiable or excluded).");
+                }
+
+                continue;
+            }
 
             $this->localizationService->processRelationManager(
                 $relationManager,

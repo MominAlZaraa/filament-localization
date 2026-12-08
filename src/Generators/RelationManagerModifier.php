@@ -6,6 +6,7 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use MominAlZaraa\FilamentLocalization\Services\StatisticsService;
+use MominAlZaraa\FilamentLocalization\Support\ModifiablePath;
 use ReflectionClass;
 
 class RelationManagerModifier
@@ -22,6 +23,10 @@ class RelationManagerModifier
         $filePath = $analysis['file_path'];
 
         if (! File::exists($filePath)) {
+            return;
+        }
+
+        if (! ModifiablePath::isModifiablePath($filePath)) {
             return;
         }
 
