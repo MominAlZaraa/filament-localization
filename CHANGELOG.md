@@ -2,6 +2,13 @@
 
 All notable changes to `filament-localization` will be documented in this file.
 
+## v2.1.4 - 2026-12-08
+
+### Fixed
+
+- **DeepL PHP 2.x client** — Use `DeepL\DeepLClient` instead of removed `DeepL\Translator` so PHPStan and runtime work with `deepl/deepl-php` ^2.1.
+- **Tests** — Avoid importing a dynamically created probe class that broke static analysis of the test suite.
+
 ## v2.1.3 - 2026-12-08
 
 ### Fixed
@@ -11,7 +18,7 @@ All notable changes to `filament-localization` will be documented in this file.
 
 ### Changed
 
-- **DeepL client** — Replaced abandoned `deeplcom/deepl-php` with `deepl/deepl-php` ^2.1 (same `DeepL\` API surface used by this package).
+- **DeepL package** — Replaced abandoned `deeplcom/deepl-php` with `deepl/deepl-php` ^2.1.
 
 ## v2.1.2 - 2026-07-03
 

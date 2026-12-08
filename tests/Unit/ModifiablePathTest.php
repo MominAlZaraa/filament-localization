@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\LocalizeGuardProbe;
 use Illuminate\Support\Facades\File;
 use MominAlZaraa\FilamentLocalization\Generators\ResourceModifier;
 use MominAlZaraa\FilamentLocalization\Support\ModifiablePath;
@@ -43,7 +42,7 @@ PHP;
     File::put($classFile, $classContents);
     require_once $classFile;
 
-    expect(ModifiablePath::isModifiableClass(LocalizeGuardProbe::class))->toBeTrue();
+    expect(ModifiablePath::isModifiableClass('App\\Models\\LocalizeGuardProbe'))->toBeTrue();
     expect(ModifiablePath::isModifiableClass('NonExistent\\MissingClass'))->toBeFalse();
 
     File::delete($classFile);

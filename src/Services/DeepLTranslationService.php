@@ -2,13 +2,13 @@
 
 namespace MominAlZaraa\FilamentLocalization\Services;
 
+use DeepL\DeepLClient;
 use DeepL\TranslateTextOptions;
-use DeepL\Translator;
 use Illuminate\Support\Facades\Log;
 
 class DeepLTranslationService
 {
-    protected Translator $translator;
+    protected DeepLClient $translator;
 
     protected array $supportedLanguages = [
         'en' => 'EN',
@@ -55,14 +55,14 @@ class DeepLTranslationService
             return;
         }
 
-        // Check if DeepL package is available
-        if (! class_exists('DeepL\Translator')) {
+        // Check if DeepL package is available (DeepLClient replaced Translator in deepl-php 2.x)
+        if (! class_exists(DeepLClient::class)) {
             // DeepL package not installed, skip initialization
             return;
         }
 
         try {
-            $this->translator = new Translator($apiKey);
+            $this->translator = new DeepLClient($apiKey);
         } catch (\Exception $e) {
             // Handle case where DeepL package is not installed
             // This allows the service to be instantiated in tests
