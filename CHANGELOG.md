@@ -2,6 +2,12 @@
 
 All notable changes to `filament-localization` will be documented in this file.
 
+## v2.1.5 - 2026-12-08
+
+### Security
+
+- Enabled **GitHub immutable releases** so newly published release tags are locked and cannot be moved after publish.
+
 ## v2.1.4 - 2026-12-08
 
 ### Fixed
